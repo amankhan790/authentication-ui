@@ -1,4 +1,5 @@
 import React from 'react'
+import { Link } from 'react-router';
 
 
 const Login = () => {
@@ -6,13 +7,13 @@ const Login = () => {
     <div className="container">
       <h2>Login</h2>
       <form>
-        <input type="text" placeholder="Username" />
-        <input type="password" placeholder="Password" />
+        <input type="email" placeholder="Email" required/>
+        <input type="password" placeholder="Password" required />
         <button className="loginBtn" type="submit">Login</button>
       </form>
       <p>
-        Allready have an account?<br />
-        <a href="#">Sign Up</a>
+        Don't have an account ?<br />
+        <Link to="/signup">Sign Up</Link>
       </p>
     </div>
   );

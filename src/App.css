@@ -16,11 +16,11 @@ body {
   align-items: center;
 }
 .container {
+  width: 300px;
   background: transparent;
   padding: 40px;
   border-radius: 8px;
   box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
-  width: 300px;
 }
 h2 {
   text-align: center;
@@ -40,8 +40,11 @@ input {
   outline: none;
   border: none;
   border-bottom: 2px solid rgba(0, 0, 0, 0.5);
-  font-size: 18px;
-  margin-bottom: 20px;
+  font-size: 16px;
+  margin-bottom: 30px;
+}
+input::placeholder {
+  color: #000;
 }
 .loginBtn {
   width: 100%;
@@ -66,4 +69,15 @@ a {
   color: #1a1c22;
   text-decoration: none;
   font-weight: bold;
+}
+@media (max-width: 1700px) {
+  .container {
+    width: 400px;
+  }
+}
+
+@media (max-width: 600px) {
+  .container {
+    width: 300px;
+  }
 }
