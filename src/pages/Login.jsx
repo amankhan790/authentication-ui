@@ -1,15 +1,28 @@
-import React from 'react'
-import { Link } from 'react-router';
+import React from "react";
+import { Link } from "react-router";
 
-
-const Login = () => {
+const Login = ({ formData, handleInputChange, handleOnSubmit }) => {
   return (
     <div className="container">
       <h2>Login</h2>
-      <form>
-        <input type="email" placeholder="Email" required/>
-        <input type="password" placeholder="Password" required />
-        <button className="loginBtn" type="submit">Login</button>
+      <form onSubmit={handleOnSubmit}>
+        <input
+          type="email"
+          placeholder="Email"
+          name="email"
+          required
+          onChange={handleInputChange}
+        />
+        <input
+          type="password"
+          placeholder="Password"
+          name="password"
+          required
+          onChange={handleInputChange}
+        />
+        <button className="loginBtn" type="submit">
+          Login
+        </button>
       </form>
       <p>
         Don't have an account ?<br />
@@ -17,6 +30,6 @@ const Login = () => {
       </p>
     </div>
   );
-}
+};
 
-export default Login
+export default Login;

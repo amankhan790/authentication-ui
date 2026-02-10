@@ -1,15 +1,34 @@
 import React from "react";
 import { Link } from "react-router";
 
-const SignUp = () => {
+const SignUp = ({ handleInputChange, handleOnSubmit }) => {
   return (
     <div>
       <div className="container">
         <h2>Sign Up</h2>
-        <form>
-          <input type="text" placeholder="Username" required />
-          <input type="email" placeholder="Email" required />
-          <input type="password" placeholder="Password" required />
+        <form onSubmit={handleOnSubmit}>
+          <input
+            type="text"
+            placeholder="Username"
+            name="username"
+            required
+            onChange={handleInputChange}
+          />
+
+          <input
+            type="email"
+            placeholder="Email"
+            name="email"
+            required
+            onChange={handleInputChange}
+          />
+          <input
+            type="password"
+            placeholder="Password"
+            name="password"
+            required
+            onChange={handleInputChange}
+          />
           <button className="loginBtn" type="submit">
             Sign Up
           </button>
