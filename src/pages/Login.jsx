@@ -1,25 +1,32 @@
-import React from "react";
-import { Link } from "react-router";
+import React, { useState } from "react";
+import { Link } from "react-router-dom";
 
-const Login = ({ formData, handleInputChange, handleOnSubmit }) => {
+const Login = ({ formData, handleInputChange, handleLoginSubmit }) => {
+  const [showPassword, setShowPassword] = useState(false);
+
   return (
     <div className="container">
       <h2>Login</h2>
-      <form onSubmit={handleOnSubmit}>
+      <form onSubmit={handleLoginSubmit}>
         <input
           type="email"
           placeholder="Email"
           name="email"
+          value={formData.email}
           required
           onChange={handleInputChange}
         />
         <input
-          type="password"
+          type={showPassword ? "text" : "password"}
           placeholder="Password"
           name="password"
+          value={formData.password}
           required
           onChange={handleInputChange}
         />
+        <button type="button" onClick={() => setShowPassword(!showPassword)} className="showPassBtn">
+          {showPassword ? "Hide" : "Show"}
+        </button>
         <button className="loginBtn" type="submit">
           Login
         </button>
