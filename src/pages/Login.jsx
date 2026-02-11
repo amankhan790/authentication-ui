@@ -24,9 +24,14 @@ const Login = ({ formData, handleInputChange, handleLoginSubmit }) => {
           required
           onChange={handleInputChange}
         />
-        <button type="button" onClick={() => setShowPassword(!showPassword)} className="showPassBtn">
+        <button
+          type="button"
+          onClick={() => setShowPassword(!showPassword)}
+          className="showPassBtn"
+        >
           {showPassword ? "Hide" : "Show"}
         </button>
+        <button className="forgetPass showPassBtn">Forget Password</button>
         <button className="loginBtn" type="submit">
           Login
         </button>
